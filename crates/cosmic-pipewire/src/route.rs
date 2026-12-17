@@ -107,6 +107,10 @@ impl Route {
 }
 
 #[cfg(feature = "route-port-type")]
+/// PipeWire/SPA audio port type used in audio routes.
+///
+/// Variants such as `HDMI`, `TV` and `Video` describe audio routing on those
+/// connectors; they do not represent video outputs or brightness control.
 #[derive(Clone, Debug, Default)]
 pub enum PortType {
     #[default]
@@ -120,7 +124,9 @@ pub enum PortType {
     Handset = 7,
     Earpiece = 8,
     SPDIF = 9,
+    /// Audio route on an HDMI connector (not a video output).
     HDMI = 10,
+    /// Audio route on a TV connector (not a video output).
     TV = 11,
     Radio = 12,
     Video = 13,
